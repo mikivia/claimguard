@@ -1,0 +1,30 @@
+{
+  "name": "claimguard-nebius",
+  "version": "1.0.0",
+  "description": "Live Evidence & Multimodal Technical Spec Verifier powered by Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL + DeepSeek-R1) and Tavily Search & Extract.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "claimguard": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "DEMO_MODE=true node src/server.js",
+    "cli": "node src/cli.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "nebius",
+    "token-factory",
+    "nvidia",
+    "nemotron",
+    "tavily",
+    "ai-agent",
+    "fact-checking",
+    "documentation",
+    "verification"
+  ]
+}

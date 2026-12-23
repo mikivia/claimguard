@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClaimGuard — Nebius Token Factory + Tavily Verifier</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>ClaimGuard</h1>
+          <p class="subtitle">Live Evidence &amp; Multimodal Technical Spec Verifier</p>
+        </div>
+      </div>
+      <div class="badges" id="healthBadges">
+        <span class="badge">Loading status...</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2>1. Technical Spec / README / RFC</h2>
+          <div class="preset-bar" id="presetBar"></div>
+        </div>
+
+        <textarea
+          id="docInput"
+          rows="13"
+          placeholder="Paste a README, RFC, API spec, or AI-generated technical doc to verify against live web sources..."
+        ></textarea>
+
+        <div class="controls-row">
+          <label class="file-upload">
+            <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+            <span id="imageLabel">Attach Diagram / Screenshot (optional, Nemotron 3.5 Super VL)</span>
+          </label>
+          <button type="button" id="clearImageBtn" class="btn-ghost hidden">Clear image</button>
+        </div>
+
+        <div class="options-row">
+          <label class="toggle">
+            <input type="checkbox" id="criticToggle" checked />
+            <span>Adversarial Cross-Check (<code>deepseek-ai/DeepSeek-R1-0528</code>)</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="demoToggle" />
+            <span>Force Demo Mode</span>
+          </label>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="verifyBtn" class="btn-primary">Run 4-Stage Verification</button>
+          <button type="button" id="exportMdBtn" class="btn-secondary" disabled>Export Markdown</button>
+          <button type="button" id="exportJsonBtn" class="btn-secondary" disabled>Export JSON</button>
+        </div>
+
+        <div class="pipeline-strip" id="pipelineStrip">
+          <div class="stage" data-stage="1">1. Extract<small>Nemotron 3.5 VL</small></div>
+          <div class="stage" data-stage="2">2. Live Search<small>Tavily /search + /extract</small></div>
+          <div class="stage" data-stage="3">3. Adjudicate<small>Nemotron 3.5 VL</small></div>
+          <div class="stage" data-stage="4">4. Cross-Check<small>DeepSeek-R1</small></div>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-header">
+          <h2>2. Verification Report &amp; Citations</h2>
+          <span class="meta-text" id="telemetryText">Idle</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <p>Select a preset or paste technical documentation, then run verification.</p>
+          <p class="hint">
+            Direct calls to <code>https://api.tokenfactory.nebius.com/v1/chat/completions</code> +
+            <code>https://api.tavily.com/{search,extract}</code>.
+          </p>
+        </div>
+
+        <div id="resultsContainer" class="hidden">
+          <div class="score-grid" id="scoreGrid"></div>
+          <div class="verdicts-list" id="verdictsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MIT License &bull; Built for Nebius AI Builder Hackathon (NVIDIA Nemotron 3.5 Super VL + Tavily)</span>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
